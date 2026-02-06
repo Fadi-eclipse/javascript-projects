@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dom projects</title>
+
+    </head>
+
+      <body>
+
+        <p>
+            YouTube Subscribe Button
+        </p>
+       
+       
+       
+       
+     <button onclick = "subscribe(document.querySelector('.js-sub-button'));"
+     class = "js-sub-button">Subscribe</button>
+
+
+
+
+
+     <p>
+        <br><br><br>
+        <br><br><br>
+        Amazon Shipping Calculator
+     </p>
+
+
+     <p>
+        <br>
+        Orders under $40 = +$10 shipping.
+     </p>
+
+     <p>
+        Orders over $40 = FREE shipping.
+     </p>
+
+     <p>
+        <input  placeholder="Cost of order" 
+        class="js-cost" 
+        onkeydown ="handleCostKeyDown(event);""
+        >
+
+
+        <button
+              onclick = "calculateTotal(number);"
+        >Calculate</button>
+     </p>
+
+     <p
+     class = "js-result"
+     ></p>
+
+
+        
+
+                <script>
+    function handleCostKeyDown(event){
+                if(event.key === 'Enter'){
+                        calculateTotal(number);
+                    }
+                        }
+
+
+
+
+                    let display = document.querySelector('.js-sub-button');
+                function subscribe(s){
+                    s.innerHTML === 'Subscribe' ? display.innerHTML = 'Subscribed' : s.innerHTML === 'Subscribed' ? display.innerHTML = 'Subscribe' : true
+
+                }
+
+                const number = document.querySelector('.js-cost');
+
+
+                function calculateTotal(n){
+                    if(n.value === ''){
+                        document.querySelector('.js-result').innerHTML =  `$10`;
+                        return false;
+                    }
+                    n = Number(n.value) * 100;
+                    n >= 4000 ? n = n : n += 1000;
+                    document.querySelector('.js-result').innerHTML =  `$${n / 100}`;
+                }
+                </script>
+          </body>
+</html>

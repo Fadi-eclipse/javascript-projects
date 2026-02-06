@@ -1,0 +1,33 @@
+
+.gaming-button{
+        background-color: black;
+        padding:10px 20px;
+        color:white;
+        border-radius: 7px;
+        cursor: pointer;
+        border: none;
+}
+.kaizen-button{
+        background-color: black;
+        padding:10px 20px;
+        color:white;
+        border-radius: 7px;
+        cursor: pointer;
+        border: none;
+}
+.jin-button{
+        background-color: black;
+        padding:10px 20px;
+        color:white;
+        border-radius: 7px;
+        cursor: pointer;
+        border: none;
+}
+
+
+.is-toggeled{
+        background-color: rgb(240, 237, 237);
+        color:rgb(0, 0, 0);
+}
+
+

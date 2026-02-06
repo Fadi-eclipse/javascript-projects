@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html>
+    <head>
+        <title>Dom projects</title>
+
+        <style>
+
+            body{
+                font-family: Arial;
+            }
+
+
+
+            .js-sub-button{
+                background-color: black;
+                color: aliceblue;
+                border-radius: 35px;
+                height:40px;
+                width:100px;
+                border:none;
+                font-size: 80%;
+                padding-left: 10px;
+                padding-right: 10px;
+                font-weight: bolder;
+                cursor: pointer;
+                margin-bottom: 30px
+            }
+
+            .is-subscribed{
+                background-color: rgb(240, 240, 240);
+                color: rgb(0, 0, 0);
+            }
+            .is-subscribe{
+                background-color: rgb(0, 0, 0);
+                color: aliceblue;
+            }
+
+
+
+
+            .calculate-button{
+                background-color: rgb(24, 158, 33);
+                color: aliceblue;
+                height:40px;
+                width:100px;
+                border:none;
+                font-size: 100%;
+                border-radius: 5px;
+                padding-left: 10px;
+                padding-right: 10px;
+                cursor: pointer;
+            }
+
+            .js-cost{
+                font-size: 15px;
+                padding: 10px;
+            } 
+            .error-m{
+                color:red;
+            }     
+
+
+        </style>
+
+    </head>
+
+      <body>
+
+        <p>
+            YouTube Subscribe Button
+        </p>
+       
+       
+       
+       
+     <button
+     onclick="subscribe();"
+     class="js-sub-button">Subscribe</button>
+
+
+
+
+
+     <p>
+        Amazon Shipping Calculator
+     </p>
+
+
+     <p>
+        <br>
+        Orders under $40 = +$10 shipping.
+     </p>
+
+     <p>
+        Orders over $40 = FREE shipping.
+     </p>
+
+     <p>
+        <input  placeholder="Cost of order" 
+        class="js-cost" 
+        onkeydown ="handleCostKeyDown(event);"
+        >
+
+
+        <button
+            class="calculate-button"
+              onclick = "calculateTotal(number);"
+        >Calculate</button>
+     </p>
+
+     <p
+     class = "js-result"
+     ></p>
+
+
+        
+
+                <script>
+    function handleCostKeyDown(event){
+                if(event.key === 'Enter'){
+                        calculateTotal(number);
+                    }
+                        }
+
+
+
+                
+                function subscribe(){
+                    let buttonElement = document.querySelector('.js-sub-button');
+
+                    if (buttonElement.innerHTML === 'Subscribe'){
+                        buttonElement.innerHTML = 'Subscribed';
+                        buttonElement.classList.add('is-subscribed');
+                    }
+                    else{
+                        buttonElement.innerHTML = 'Subscribe';
+                        buttonElement.classList.remove('is-subscribed'
+                        )
+                    }
+                }
+
+                const number = document.querySelector('.js-cost');
+
+
+                function calculateTotal(n){
+                    if(n.value < 0){
+                         document.querySelector('.js-result').innerHTML = 'Error: cost cannot be less than $0';
+                         document.querySelector('.js-result').classList.add('error-m');
+
+                    }
+                    else{
+
+                    
+                    if(n.value === ''){
+                        document.querySelector('.js-result').innerHTML =  `$10`;
+                        return false;
+                    }
+                    n = Number(n.value * 100);
+                    n >= 4000 ? n = n : n += 1000;
+                    document.querySelector('.js-result').innerHTML =  `$${n/100}`;
+                }
+            }
+                </script>
+          </body>
+</html>

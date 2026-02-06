@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>8- Exercise</title>
+  <style>
+
+  </style>
+
+</head>
+
+<body>
+
+<script>
+
+
+const product1 = {
+  name: 'basketball',
+  price: 2095
+};
+
+const product2 = {
+  name: 'football',
+  price: 1050
+};
+
+
+/*
+console.log(product);
+
+product.price += 500;
+ console.log(product);
+
+product['delivery-time'] = '3 days';
+console.log(product);
+    
+*/
+
+
+function comparePrice(p1, p2){
+  if(p1.price > p2.price){
+    console.log(p2);
+  }
+  else if(p1.price < p2.price){
+    console.log(p1);
+  }
+}
+
+
+
+function isSameProduct(p1, p2){
+  if((p1.name === p2.name) && (p1.price === p2.price)){
+     return true;
+  }
+  else{
+    return false;
+  }
+}
+
+comparePrice(product1, product2);
+
+console.log(isSameProduct(product1, product2));
+
+
+let greet = 'Good Morning!'.toLowerCase().repeat(2);
+console.log(greet);
+
+</script>
+</body>
+
+</html>

@@ -1,0 +1,63 @@
+  <!DOCTYPE html>
+  <html>
+  <head>
+
+  <title>Cart Quantity</title>
+
+  </head>
+
+  <body>
+
+    <p>
+      Cart Quantity
+    </p>
+    <button onclick = "dispaly.innerHTML = `Cart Quantity: ${quantity}`;"> Show Quantity </button>
+
+    <button onclick = "updatCartQuantity(1)"> Add to cart </button>
+
+    <button onclick = "updatCartQuantity(2)"> +2 </button>
+
+    <button onclick = "updatCartQuantity(3)"> +3 </button>
+
+    <button onclick = "updatCartQuantity(4)"> +4 </button>
+
+    <button onclick = "updatCartQuantity(5)"> +5 </button>
+
+    <button onclick = "updatCartQuantity(-1)"> Remove from cart </button>
+
+    <button onclick = "updatCartQuantity(-2)"> -2 </button>
+
+    <button onclick = "updatCartQuantity(-3)"> -3 </button>
+    
+    <button onclick = " quantity = 0; console.log('Cart was reset'); dispaly.innerHTML = `Cart Quantity: ${quantity}`;
+    localStorage.setItem('quantity', quantity);">
+      Reset Cart
+    </button>
+
+    <p
+    class = "js-display"
+    ></p>
+
+      <script>
+      let dispaly = document.querySelector('.js-display');
+      let quantity = Number(localStorage.getItem('quantity')) || 0;
+      dispaly.innerHTML = `Cart Quantity: ${quantity}`;
+     
+      function updatCartQuantity(n){
+          if(!((quantity + n) >= 0)){
+            alert('Not enough items in the cart');
+            return;
+          }
+          if(!((quantity + n) <= 10)){
+               alert('The cart is full');
+               return;
+          }
+          else{
+             quantity += n;
+             dispaly.innerHTML = `Cart Quantity: ${quantity}`;
+          }
+          localStorage.setItem('quantity', quantity);
+      }
+    </script>
+   </body>
+  </html>

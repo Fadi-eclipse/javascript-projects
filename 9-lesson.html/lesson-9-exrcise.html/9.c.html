@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Exercise 9</title>
+<head>
+
+<body>
+
+
+<button
+class="a-button"
+onclick = "playerMove('Heads');"
+>Heads</button>
+
+<button
+class="b-button"
+onclick = "playerMove('Tails');"
+>Tails</button>
+
+<p
+class ="js-display"
+></p>
+
+
+
+  <script>
+    let display = document.querySelector('.js-display');
+function playerMove(move){
+  display.innerHTML = `You chose: ${move}`
+}
+
+  </script>
+
+</body>
+
+</html>

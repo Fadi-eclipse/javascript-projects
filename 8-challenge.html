@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html>
+  <head>
+
+    <title>COIN FLIP</title>
+
+
+    <style>
+
+
+
+    body{
+           display: grid;
+             place-items: center;
+             height: 10vh;
+             background-color: rgb(5, 5, 5);
+}
+
+
+.js-HT{
+                color: rgb(254, 241, 241);
+                font-size: 45px;
+                margin-top: 15px;
+                margin-bottom: 15
+}
+.js-HTG{
+                color: rgb(255, 255, 255);
+                font-size: 45px;
+                margin-top: 15px;
+                margin-bottom: 15
+}
+
+  .heads-button{
+                background-color: rgb(72, 1, 1);
+                height: 200px;
+                width: 200px;
+                border-radius: 120px;
+                font-size: 40px;
+                padding:10px;
+                border: none;
+                cursor: pointer;
+                transition: transform 0.2s ease;
+                color: white;
+}
+            .heads-button:hover {
+                 transform: scale(1.3);
+                }
+
+  .reset-button{
+                background-color: rgb(66, 64, 62);
+                height: 65px;
+                width: 80px;
+                border-radius: 5px;
+                font-size: 20px;
+                border: none;
+                cursor: pointer;
+                transition: transform 0.2s ease;
+                color: white;
+}
+            .reset-button:hover {
+                 transform: scale(1.2);
+                }
+
+.tails-button{
+                background-color: rgb(23, 39, 76);
+                height: 200px;
+                width: 200px;
+                border-radius: 120px;
+                font-size: 40px;
+                border: none;
+                cursor: pointer;
+                transition: transform 0.2s ease;
+                color: white;
+}
+            .tails-button:hover {
+                 transform: scale(1.3);
+                }
+
+
+
+
+
+    </style>
+  </head>
+
+  <body>
+
+    <p
+class = "js-HTG">
+  Pick either Head or Tails:
+</p>
+
+
+<p
+class = "js-HT"
+></p>
+
+
+
+
+<p>
+  <br><br><br>
+  <br><br><br>
+
+
+
+    <button 
+    class = "heads-button"
+    onclick = "playGame('Kaizen');"> Kaizen</button>
+
+    <button
+    class = "tails-button"
+     onclick = "playGame('Jin');"> Jin</button>
+  
+</p>
+<button
+class = "reset-button"
+onclick = "playGame('reset');">
+  Reset Score
+</button>
+
+    <script>
+      let result = '';
+      display = document.querySelector(".js-HT");
+
+      let score = JSON.parse(localStorage.getItem('score')) || {
+        wins: 0,
+        losses: 0,
+      };
+
+      function playGame(g){
+      let coinFlip = Math.random();
+
+      coinFlip < 0.5? result = 'Kaizen' : result = 'Jin'
+
+      g === result? ++score.wins : ++score.losses;
+      g === 'reset'? score.losses = 0 : 5
+      g === 'reset'? score.wins = 0 : 5
+
+
+      localStorage.setItem('score', JSON.stringify(score));
+        display.innerHTML = (`You picked ${g},
+         Coinflip is ${result}
+        Wins: ${JSON.stringify(score.wins)}, Losses: ${JSON.stringify(score.losses)}`);
+      //console.log(`you picked ${g}, coinflip is ${result}
+      //wins: ${score.wins}, losses: ${score.losses}`);
+      }
+                      </script>
+                    </body>
+                  </html>
